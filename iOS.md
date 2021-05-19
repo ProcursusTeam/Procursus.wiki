@@ -8,13 +8,13 @@ In order to install dependencies, you'll need to setup your device with Procursu
 
 Then, you'll need to install all of Procursus dependencies. You can do so by downloading [this](https://gist.github.com/TheRealKeto/e2972c3be9226f7412fb107653dc7a34) control file, and packing it into a Debian package. If you'd like to use APT, the following command will get all of the dependencies for you.
 ```
-$~ sudo apt install autoconf automake autopoint bison cmake docbook-xml docbook-xsl fakeroot flex gawk git gnupg groff ldid libtool make odcctools openssl patch pkg-config po4a python3 sed tar triehash wget xz-utils zstd
+$ sudo apt install autoconf automake autopoint bison cmake docbook-xml docbook-xsl fakeroot flex gawk git gnupg groff ldid libtool make odcctools openssl patch pkg-config po4a python3 sed tar triehash wget xz-utils zstd
 ```
 
 ## Getting set up
 Once your device is setup, clone the project to your device
 ```
-$~ git clone --recursive https://github.com/ProcursusTeam/Procursus.git
+$ git clone --recursive https://github.com/ProcursusTeam/Procursus.git
 ```
 
 As of 5/19/2021, you'll need to checkout the ``as2`` branch, as that is where most development is taking place. Your branches must be made from this development branch.
