@@ -12,7 +12,7 @@ $~ sudo apt install autoconf automake autopoint bison cmake docbook-xml docbook-
 ```
 
 ## Getting set up
-Once your device is setup, install Git with your package manager, and clone the project to your device
+Once your device is setup, clone the project to your device
 ```
 $~ git clone --recursive https://github.com/ProcursusTeam/Procursus.git
 ```
