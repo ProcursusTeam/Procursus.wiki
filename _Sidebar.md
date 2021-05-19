@@ -6,3 +6,4 @@
 
 * [iOS](iOS)
 * [Linux](Linux)
+* [FreeBSD](FreeBSD)
