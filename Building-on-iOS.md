@@ -8,7 +8,7 @@ This guide assumes that your device is setup with Procursus already.
 
     You can install dependencies with your prefered package manger or with APT
 
-        $ sudo apt install autoconf automake autopoint bison cmake docbook-xml docbook-xsl fakeroot flex gawk git gnupg groff ldid libtool make ncurses-bin odcctools openssl patch pkg-config po4a python3 sed tar triehash wget xz-utils zstd
+        $ sudo apt install autoconf automake autopoint bison cmake docbook-xml docbook-xsl dsymutil fakeroot flex gawk git gnupg groff ldid libtool make ncurses-bin odcctools openssl patch pkg-config po4a python3 sed tar triehash wget xz-utils zstd
 
 2. Download SDKs
 
