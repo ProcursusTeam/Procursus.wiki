@@ -1,7 +1,5 @@
-## Procursus Wiki
-[Home](https://github.com/ProcursusTeam/Procursus/wiki)
-
-### Build Platforms
-* [iOS](iOS)
-* [Linux](Linux)
-* [FreeBSD](FreeBSD)
+## Contents
+- [Home](Home)
+- [Building on iOS](iOS)
+- [Building on Linux](Linux)
+- [Building FreeBSD](FreeBSD)
