@@ -2,4 +2,4 @@
 - [Home](Home)
 - [Building on iOS](iOS)
 - [Building on Linux](Linux)
-- [Building FreeBSD](FreeBSD)
+- [Building on FreeBSD](FreeBSD)
