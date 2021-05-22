@@ -1,22 +1,27 @@
-# Makefile functions 
-The Procursus `Makefile` has some useful functions defined.
+This specific page documents functions used in all Procursus packages, each having its purpose. These functions can be found within the ``Makefile``.
 
-## GITHUB_ARCHIVE
-Fetches an archive from GitHub.
+The table below showcases current functions used across all Procursus projects.
 
-Parameters:
+| Function | Description |
+|----------|-------------|
+| ``SIGN`` | Signs a given executable/binary for a project with ``ldid`` |
+| ``PACK`` | Creates a Debian package with ``dpkg`` for the given project |
+| ``EXTRACT_TAR`` | Extracts a tar from ``BUILD_SOURCE`` to ``BUILD_WORK``. Use this to get project files from a downloaded tarball |
+| ``GITHUB_ARCHIVE`` | Downloads a Github archive from given paramters. This function makes it easier to download project files from Github. Examples for this function are under the name of this function |
 
-Index	|Required	|Description
-|---|---|---|
-1	|yes	|GitHub user or organisation that owns the repository
-2	|yes	|the repository to create the archive from, is used as the tarball filename unless parameter 5 is specified
-3	|yes	|the version to append the tarball filename
-4	|yes	|tag, commit or branch to archive
-5	|no	|tarball firename to use if it should be different than the repository specified in parameter 3
+## ``GITHUB_ARCHIVE``
+This function is used to download a Github archive of a specific project. The following table showcases documentation for parameters used by this function
 
-----
-**Tag example:**
+| Index | Status | Description |
+|-------|--------|-------------|
+| 1 | Required | Github user or organization from which the project comes from |
+| 2 | Required | Project/repository name from which an archive will be made from. This is also used as the filename for the downloaded tarball unless paramater 5 is given |
+| 3 | Required | Specific paramter which appends the given version number to the downloaded tarball filename |
+| 4 | Required | Release tag, branch name, or git hash from which an archive will be made from |
+| 5 | Not required | Specifies a different name for the downloaded tarball. Use this if the tarball name is different than the repository name specified in parameter 3 |
 
+There many ways in which you can manipulate this specific function in your Makefile. The examples below showcase most instances
+#### Tag example
 ```makefile
 APPUNINST_VERSION := 1.0.0
 
@@ -26,7 +31,7 @@ $(call GITHUB_ARCHIVE,quiprr,appuninst,$(APPUNINST_VERSION),v$(APPUNINST_VERSION
 # tarball: $(BUILD_SOURCE)/appuninst-1.0.0.tar.gz
 ```
 
-**Commit example:**
+#### Commit example
 ```makefile
 ZBRFIRMWARE_COMMIT  := e4b7cf07bb491ecdbf08519063d7a9fa16aefdb8
 
@@ -36,16 +41,16 @@ $(call GITHUB_ARCHIVE,zbrateam,Firmware,$(ZBRFIRMWARE_COMMIT),$(ZBRFIRMWARE_COMM
 # tarball: $(BUILD_SOURCE)/Firmware-e4b7cf07bb491ecdbf08519063d7a9fa16aefdb8.tar.gz
 ```
 
-**Branch example:**
-```
+#### Branch example
+```makefile
 $(call GITHUB_ARCHIVE,tihmstar,jssy,master,master)
 
 # URL:     https://github.com/tihmstar/jssy/archive/master.tar.gz
 # tarball: $(BUILD_SOURCE)/jssy-master.tar.gz
 ```
 
-**Different tarball name example:**
-```
+#### Different tarball name example
+```makefile
 GHOSTBIN_COMMIT   := 0e0a3b72c3379e51bf03fe676af3a74a01239a47
 
 $(call GITHUB_ARCHIVE,DHowett,spectre,v$(GHOSTBIN_COMMIT),$(GHOSTBIN_COMMIT),ghostbin)
