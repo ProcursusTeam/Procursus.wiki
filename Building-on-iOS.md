@@ -4,8 +4,6 @@ This guide assumes that your device is setup with Procursus already.
 
 1. Install dependencies
 
-    Note that some dependencies will take more space than usual after installation
-
     You can install dependencies with your prefered package manger or with APT
 
         $ sudo apt install autoconf automake autopoint bison cmake docbook-xml docbook-xsl dsymutil fakeroot flex gawk git gnupg groff ldid libtool make ncurses-bin odcctools openssl patch pkg-config po4a python3 sed tar triehash wget xz-utils zstd
@@ -21,10 +19,9 @@ This guide assumes that your device is setup with Procursus already.
 
 3. Clone the Procursus project
 
+    As of 5/19/2021, you're required to use the ``as2`` branch over the ``master`` branch
+
         $ git clone --recursive https://github.com/ProcursusTeam/Procursus.git
-
-    As of 5/19/2021, you're required to use the ``as2`` branch over ``master``
-
         $ git checkout as2
     
 4. Build!
