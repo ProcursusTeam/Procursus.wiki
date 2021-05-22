@@ -4,11 +4,11 @@ To setup Procursus on FreeBSD
 
 1. Install dependencies
 
-    You can install dependencies with ``pkg``.
+    You can install dependencies with ``pkg``
 
         $ sudo pkg autoconf automake bash cmake coreutils docbook-xsl dpkg fakeroot findutils gettext git gmake gnugrep gnupg gsed gtar libtool ncurses openssl patch perl5 pkgconf po4a python39 wget zstd
 
-    You'll also need to install ``triehash``.
+    You'll also need to install ``triehash``
 
         $ wget -O triehash https://raw.githubusercontent.com/julian-klode/triehash/main/triehash.pl
         $ gsed -i 's@#!/usr/bin/perl -w@#!/usr/bin/env perl -w@g' triehash
@@ -30,9 +30,16 @@ To setup Procursus on FreeBSD
 
         $ source procursus-utils-fbsd.sh
 
-3. Build!
+3. Clone the Procursus project
 
-    To check whether you did everything correctly, attempt to build ``bash``.
+    As of 5/19/21, you're required to use the ``as2`` branch over ``master``
+
+        $ git clone --recursive https://github.com/ProcursusTeam/Procursus.git
+        $ cd Procursus && git checkout as2
+
+4. Build!
+
+    To check whether you did everything correctly, attempt to build ``bash``
 
         $ make bash [OPTIONS]
 
