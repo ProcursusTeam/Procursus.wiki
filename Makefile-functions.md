@@ -4,11 +4,11 @@ The table below showcases current functions used across all Procursus projects.
 
 | Function | Description |
 |----------|-------------|
-| ``SIGN`` | Recursively signs Mach-O libraries and binaries with ``ldid`` or ``codesign`` |
-| ``PACK`` | Creates a Debian package with ``dpkg`` or ``dm.pl`` for the given project |
-| ``EXTRACT_TAR`` | Extracts a tarball from ``BUILD_SOURCE`` to ``BUILD_WORK``. Use this to get project files from a downloaded tarball |
+| ``SIGN`` | Recursively signs Mach-O libraries and binaries with ``ldid`` or ``codesign``. |
+| ``PACK`` | Creates a Debian package with ``dpkg`` or ``dm.pl`` for the given project. |
+| ``EXTRACT_TAR`` | Extracts a tarball from ``BUILD_SOURCE`` to ``BUILD_WORK``. Use this to extract a downloaded tarball. |
 | ``GITHUB_ARCHIVE`` | Downloads a Github archive from given paramters. This function makes it easier to download project files from Github. |
-| ``GIT_CLONE`` | Much like ``GITHUB_ARCHIVE``, but clones the specified repo using ``git`'. |
+| ``GIT_CLONE`` | Much like ``GITHUB_ARCHIVE``, but clones the specified repo using ``git``. |
 
 ## ``GITHUB_ARCHIVE``
 This function is used to download a Github archive of a specific project. The following table showcases documentation for parameters used by this function
