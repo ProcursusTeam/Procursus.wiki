@@ -1,4 +1,4 @@
-Building on GNU Linux is possible with [cctools-port](https://github.com/tpoechtrager/cctools-port)
+Building on GNU Linux is possible with [cctools-port](https://github.com/tpoechtrager/cctools-port).
 
 While there's no specific Linux distro that you should use, it's recommended that you use a fairly known distro.
 
@@ -9,9 +9,14 @@ The easiest way to setup Procursus on any Linux distro is by using [this script]
 
 This script will setup everything needed for Procursus (e.g SDK, toolchain, dependencies, etc). If, for whatever reason, the script doesn't work for you, follow the steps below.
 
-1. Install pre-dependencies
+1. Install dependencies and download the Procurus project
 
     Most packages you'll need should be available through APT (or other package manager).
+
+    Once you have dependencies installed, download the Procursus project. As of 5/19/21, you're required to use the ``as2`` branch over ``master``
+
+        $ git clone --recursive https://github.com/ProcursusTeam/Procursus.git
+        $ cd Procursus && git checkout as2
 
 2. Download your iOS SDK
 
