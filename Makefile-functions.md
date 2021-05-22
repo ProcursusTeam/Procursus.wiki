@@ -8,6 +8,7 @@ The table below showcases current functions used across all Procursus projects.
 | ``PACK`` | Creates a Debian package with ``dpkg`` for the given project |
 | ``EXTRACT_TAR`` | Extracts a tar from ``BUILD_SOURCE`` to ``BUILD_WORK``. Use this to get project files from a downloaded tarball |
 | ``GITHUB_ARCHIVE`` | Downloads a Github archive from given paramters. This function makes it easier to download project files from Github. Examples for this function are under the name of this function |
+| ``GIT_CLONE`` | Much like ``GITHUB_ARCHIVE``, but for other projects outside of Github |
 
 ## ``GITHUB_ARCHIVE``
 This function is used to download a Github archive of a specific project. The following table showcases documentation for parameters used by this function
@@ -57,4 +58,21 @@ $(call GITHUB_ARCHIVE,DHowett,spectre,v$(GHOSTBIN_COMMIT),$(GHOSTBIN_COMMIT),gho
 
 # URL:     https://github.com/DHowett/spectre/archive/0e0a3b72c3379e51bf03fe676af3a74a01239a47.tar.gz
 # tarball: $(BUILD_SOURCE)/ghostbin-v0e0a3b72c3379e51bf03fe676af3a74a01239a47.tar.gz
+```
+
+## ``GIT_CLONE``
+Much like ``GITHUB_ARCHIVE``, this function allows you to download a project more easily. However, this extends support for projects that are outside of Github. Below is more documentation about specific paramters.
+
+| Index | Status | Description |
+|-------|--------|-------------|
+| 1 | Required | Link of the project that should be cloned |
+| 2 | Required | Branch that will be checkout upon cloning |
+| 3 | Required | Folder name that the project will be cloned to. This folder will always default to being inside ``BUILD_WORK`` |
+
+#### Example
+```makefile
+AOM_VERSION := 3.1.0
+
+# Files are saved in BUILD_WORK/aom
+$(call GIT_CLONE,https://aomedia.googlesource.com/aom.git,v$(AOM_VERSION),aom) 
 ```
