@@ -13,10 +13,7 @@ This script will setup everything needed for Procursus (e.g SDK, toolchain, depe
 
     Most packages you'll need should be available through APT (or other package manager).
 
-    Once you have dependencies installed, download the Procursus project. As of 5/19/21, you're required to use the ``as2`` branch over ``master``
-
         $ git clone --recursive https://github.com/ProcursusTeam/Procursus.git
-        $ cd Procursus && git checkout as2
 
 2. Download your iOS SDK
 
