@@ -19,10 +19,7 @@ This guide assumes that your device is setup with Procursus already.
 
 3. Clone the Procursus project
 
-    As of 5/19/2021, you're required to use the ``as2`` branch over the ``master`` branch
-
         $ git clone --recursive https://github.com/ProcursusTeam/Procursus.git
-        $ git checkout as2
     
 4. Build!
 
