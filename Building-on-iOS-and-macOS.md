@@ -17,7 +17,7 @@ This setup guide assumes that your device is already setup with Procursus alread
 
     You'd likely want to checkout the default values of the platform where you're setting up Procursus, since each platform uses a different path for SDKs
 
-    Ideally, you can also export SDK variables from the ["Build options"](#Build-options) page on your shell configuration
+    Ideally, you can also export SDK variables from the ["Build options"](https://github.com/ProcursusTeam/Procursus/wiki/Build-options) page on your shell configuration
 
 3. Clone the Procursus build system
 
@@ -27,7 +27,7 @@ This setup guide assumes that your device is already setup with Procursus alread
 
     Building packages on iOS is a bit of a hit and miss. However, macOS is the main supported system where all packages should (and will) compile.
 
-    To test your own build system setup, attempt to build ``bash``. Checkout the ["Build options"](#Build-options) page to see what valid options can be passed
+    To test your own build system setup, attempt to build ``bash``. Checkout the ["Build options"](https://github.com/ProcursusTeam/Procursus/wiki/Build-options) page to see what valid options can be passed
 
         $ make bash-package [OPTIONS]
     
