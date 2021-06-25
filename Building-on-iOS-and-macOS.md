@@ -6,7 +6,7 @@ This setup guide assumes that your device is already setup with Procursus alread
 
     You can install dependencies with your prefered package manager (e.g Sileo), or with APT
 
-        $ sudo apt install autoconf automake autopoint bison cmake docbook-xml docbook-xsl dsymutil fakeroot flex gawk git gnupg groff ldid libtool make ncurses-bin odcctools openssl patch pkg-config po4a python3 sed tar triehash wget xz-utils zstd
+        sudo apt install autoconf automake autopoint bison cmake docbook-xml docbook-xsl dsymutil fakeroot flex gawk git gnupg groff ldid libtool make ncurses-bin odcctools openssl patch pkg-config po4a python3 sed tar triehash wget xz-utils zstd
     
 2. Download SDKs
 
@@ -21,7 +21,7 @@ This setup guide assumes that your device is already setup with Procursus alread
 
 3. Clone the Procursus build system
 
-        $ git clone --recursive https://github.com/ProcursusTeam/Procursus.git
+        git clone --recursive https://github.com/ProcursusTeam/Procursus.git
     
 4. Build!
 
@@ -29,6 +29,6 @@ This setup guide assumes that your device is already setup with Procursus alread
 
     To test your own build system setup, attempt to build ``bash``. Checkout the ["Build options"](https://github.com/ProcursusTeam/Procursus/wiki/Build-options) page to see what valid options can be passed
 
-        $ make bash-package [OPTIONS]
+        make bash-package [OPTIONS]
     
     Like other systems (e.g Linux), there are packages that will not build. To be more specific, some packages that depend on Go or NodeJS tend to not build for other platforms.
