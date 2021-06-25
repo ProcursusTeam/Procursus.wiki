@@ -32,10 +32,7 @@ To setup Procursus on FreeBSD
 
 3. Clone the Procursus project
 
-    As of 5/19/21, you're required to use the ``as2`` branch over ``master``
-
         $ git clone --recursive https://github.com/ProcursusTeam/Procursus.git
-        $ cd Procursus && git checkout as2
 
 4. Build!
 
