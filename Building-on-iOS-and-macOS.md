@@ -1,37 +1,34 @@
-Building packages on iOS is fairly simple. Make sure you have a decent amount of space on your device.
+Building Procursus packages on iOS and macOS is fairly simple. Make sure that you have a decent amount of free space on your device.
 
-This guide assumes that your device is setup with Procursus already.
+This setup guide assumes that your device is already setup with Procursus already.
 
 1. Install dependencies
 
-    You can install dependencies with your prefered package manger or with APT
+    You can install dependencies with your prefered package manager (e.g Sileo), or with APT
 
         $ sudo apt install autoconf automake autopoint bison cmake docbook-xml docbook-xsl dsymutil fakeroot flex gawk git gnupg groff ldid libtool make ncurses-bin odcctools openssl patch pkg-config po4a python3 sed tar triehash wget xz-utils zstd
-
+    
 2. Download SDKs
 
-    An iOS and macOS SDK are needed for building Procursus packages. Use the repositories below to get what you need.
+    To build Procursus packages, you'll need an iOS and macOS SDK. The repositories below are a few of the resorces that you can use to get what you need
 
     - [xybp888/iOS-SDKs](https://github.com/xybp888/iOS-SDKs) for iOS SDKs
     - [phracker/MacOSX-SDKs](https://github.com/phracker/MacOSX-SDKs) for macOS SDKs
 
-    After, rename each SDK to **exclude** the version #, and place it inside ``/usr/share/SDKs``
+    You'd likely want to checkout the default values of the platform where you're setting up Procursus, since each platform uses a different path for SDKs
 
-3. Clone the Procursus project
+    Ideally, you can also export SDK variables from the ["Build options"](#Build-options) page on your shell configuration
+
+3. Clone the Procursus build system
 
         $ git clone --recursive https://github.com/ProcursusTeam/Procursus.git
     
 4. Build!
 
-    Building packages require two variables to be specified
-    
-    - ``MEMO_TARGET``: Architecture target for packages (e.g ``iphoneos-arm64``)
-    - ``MEMO_CFVER``: CoreFoundation version # (e.g 1700 for iOS 14)
+    Building packages on iOS is a bit of a hit and miss. However, macOS is the main supported system where all packages should (and will) compile.
 
-    Building on iOS is a bit of a hit and miss. To test building, attempt to build ``bash``
+    To test your own build system setup, attempt to build ``bash``. Checkout the ["Build options"](#Build-options) page to see what valid options can be passed
 
         $ make bash-package [OPTIONS]
     
-    Like other systems, there are packages that will not build. More specifically, packages that depend on Go, Python, or NodeJS tend to not build for other platforms. Switch to a macOS system if this is the case for you.
-
-Congrats! You got through reading this entire page. Now you're set to make your own contributions to Procursus
+    Like other systems (e.g Linux), there are packages that will not build. To be more specific, some packages that depend on Go or NodeJS tend to not build for other platforms.
