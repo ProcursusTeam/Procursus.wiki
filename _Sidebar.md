@@ -1,7 +1,7 @@
 ## Contents
 - [Home](Home)
 ### Build Platforms
-- [Building on iOS](Building-on-iOS-and-macOS)
+- [Building on iOS and macOS](Building-on-iOS-and-macOS)
 - [Building on Linux](Building-on-Linux)
 - [Building on FreeBSD](Building-on-FreeBSD)
 ### The build system
