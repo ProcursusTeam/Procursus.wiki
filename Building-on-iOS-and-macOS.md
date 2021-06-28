@@ -29,7 +29,7 @@ This setup guide assumes that your device is already setup with Procursus alread
     You can install dependencies with your package manager or APT
 
     ```
-    sudo apt install autoconf automake autopoint bison cmake docbook-xml docbook-xsl fakeroot flex gawk git gnupg groff ldid libtool make ncurses-bin openssl patch pkg-config po4a python3 sed tar triehash wget xz-utils zstd
+    sudo apt install autoconf automake autopoint bison bzip2 cmake docbook-xml docbook-xsl fakeroot flex gawk git gnupg groff gzip ldid libtool make ncurses-bin openssl patch pkg-config po4a python3 sed tar triehash wget xz-utils zstd
     ```
     
 3. Clone the Procursus build system
