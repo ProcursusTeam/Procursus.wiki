@@ -67,7 +67,7 @@ Patches are generally a good idea when dealing with a big project that requires 
 
 ## `AFTER_BUILD`
 
-This function creates build system related files which indicate the build status of a package. The file it generates, `.build_complete` indicates that a specific package has already been built.
+This function creates build system related files which indicate the build status of a package. The file it generates, `.build_complete`, indicates that a specific package has already been built.
 
 The function takes 0 arguments, since the name of the package built is inherited when used.
 
