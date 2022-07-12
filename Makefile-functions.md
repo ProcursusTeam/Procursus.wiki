@@ -9,12 +9,14 @@ projects, and where to use them when creating a new package.
 |----------|-------------|---------|
 | [`SIGN`] | Recursively signs Mach-O libraries and binaries with `ldid` or `codesign` | Package stage (`(tool)-package`) |
 | [`PACK`] | Creates a Debian package with `dpkg` or `dm.pl` for the given project | Package stage (`(tool)-package`) |
-| [`DO_PATCH`] | Applies patches/changes nessesary by a project to function | Setup stage (`(tool)-setup`) |
+| [`DO_PATCH`] | Applies patches/changes necessary by a project to function | Setup stage (`(tool)-setup`) |
 | [`AFTER_BUILD`] | Creates build system related files which indicate the status of a package (`.build_complete`) | Package function (`(tool)`), which inherits the package stage |
 | [`EXTRACT_TAR`] | Extracts a tarball from `build_source` to `build_work` | Setup stage (`(tool)-setup`) |
 | [`GITHUB_ARCHIVE`] | Downloads a Github archive from given parameters. This function makes it easier to download project files from Github | Setup stage (`(tool)-setup`) |
 | [`GIT_CLONE`] | Much like `GITHUB_ARCHIVE`, but clones the specified repo using `git`. | Setup stage (`(tool)-setup`) |
 | [`CHECKSUM_VERIFY`] | Checks the checksum of the package's tarball using the specified algorithm | Setup stage (`(tool)-setup`) |
+| [`DOWNLOAD_FILE`] | Downloads a file to a direct path from the given URL | Setup stage (`(tool)-setup`) |
+| [`DOWNLOAD_FILES`] | Like `DOWNLOAD_FILE`, but can take multiple URLs | Setup stage (`(tool)-setup`) |
 
 ## `SIGN`
 
@@ -77,7 +79,7 @@ parameters required for the function to work
 | 1 | Folder name where patches are located; generally inside `build_patch` |
 | 2 | Folder name where patches should be applied to. This generally matches the name of the first argument, and the folder must exist in `build_work` |
 
-*The last arguement of the function is undocumented as it's generally
+*The last argument of the function is undocumented as it's generally
 the same across all projects.*
 
 #### Example
@@ -95,9 +97,9 @@ platform.
 
 ## `AFTER_BUILD`
 
-This function has several jobs; by default, the function will create
-build system realted files indicating that a package has been
-sucessfully built. It will also compress included manpages for the
+This function has several jobs. By default, the function will create
+build system related files indicating that a package has been
+successfully built. It will also compress included manpages for the
 package being built.
 
 The table below showcases optional arguments that the function can
@@ -141,7 +143,7 @@ used by this function
 | Index | Status | Description |
 |-------|--------|-------------|
 | 1 | Required | Github user or organization from which the project comes from |
-| 2 | Required | Project/repository name from which an archive will be made from. This is also used as the filename for the downloaded tarball unless paramater 5 is given |
+| 2 | Required | Project/repository name from which an archive will be made from. This is also used as the filename for the downloaded tarball unless parameter 5 is given |
 | 3 | Required | Specific parameter which appends the given version number to the downloaded tarball filename |
 | 4 | Required | Release tag, branch name, or git hash from which an archive will be made from |
 | 5 | Not required | Specifies a different name for the downloaded tarball. Use this if the tarball name is different than the repository name specified in parameter 3 |
@@ -185,7 +187,7 @@ your Makefile. The examples below showcase most instances
 
 ## `GIT_CLONE`
 
-Like `GITHUB_ARCHIVE`, except this function extends support for
+Like [`GITHUB_ARCHIVE`], except this function extends support for
 projects that are outside of Github or don't provide any release
 tarballs. Below is more documentation about specific parameters
 
@@ -206,9 +208,9 @@ since the function doesn't take direct paths as arguments.
 
 ## `EXTRACT_TAR`
 
-This function is used to extract a tarball downloaded through `wget` or
-`GITHUB_ARCHIVE`. The table below documents the 3 arguments that this
-function requires
+This function is used to extract a tarball downloaded with [`DOWNLOAD_FILE`],
+[`DOWNLOAD_FILES`], or [`GITHUB_ARCHIVE`]. The table below documents the 3
+arguments that this function requires
 
 | Index | Status | Description |
 |-------|--------|-------------|
@@ -234,15 +236,16 @@ copied to `build_work/appuninst`.
 ## `CHECKSUM_VERIFY`
 
 This function checks the hash of a package's tarball, downloaded through
-`wget` or with `GITHUB_ARCHIVE`. The table contains further information
-on the specific arguments that this function can receive
+[`DOWNLOAD_FILE`], [`DOWNLOAD_FILES`], or [`GITHUB_ARCHIVE`]. The table
+contains further information on the specific arguments that this function
+can receive
 
 | Index | Status | Description |
 |-------|--------|-------------|
 | 1 | Required | Type of hash algorithm that should be used |
 | 2 | Required | File name of the tarball whose checksum should be checked |
 
-The first arguement can be one out of the following algorithm: `sha1`, `sha256`, or `sha512`
+The first argument can be one out of the following algorithm: `sha1`, `sha256`, or `sha512`
 
 ### Example
 
@@ -250,6 +253,72 @@ The first arguement can be one out of the following algorithm: `sha1`, `sha256`,
         ...
         $(call CHECKSUM_VERIFY,sha256,zstd-$(ZSTD_VERSION).tar.gz)
         ...
+
+## `DOWNLOAD_FILE`
+
+This function downloads a file from the given URL using `curl` to a
+give direct path. This replace any direct calls to `wget`, and is the
+new alternative to downloading project tarballs that GITHUB_ARCHIVE
+cannot acquire.
+
+The following table contains information about the arguments that the
+function takes
+
+| Index | Status | Description |
+|-------|--------|-------------|
+| 1 | Required | Direct path where the file will be downloaded to |
+| 2 | Required | Single URL where the file is hosted |
+
+### Example
+
+    jlutil-setup: setup
+        $(call DOWNLOAD_FILE,$(BUILD_SOURCE)/jlutil-$(JLUTIL_VERSION).tar.gz, \
+                http://newosxbook.com/tools/jlutil.tgz)
+        ...
+
+## `DOWNLOAD_FILES`
+
+Unlike [`DOWNLOAD_FILE`], this function downloads several files from a URL
+(or list of URLs) to a specified directory path, and can be used to download
+several tarballs needed for a project to fully build.
+
+The following table contains information about the arguments that the
+function takes
+
+| Index | Status | Description |
+|-------|--------|-------------|
+| 1 | Required | Directory path where files will download to |
+| 2 | Required | Single or list of URLs of files to download |
+
+In some instances, developers provide extra files in project tarballs
+through Github releases; Always use [`GITHUB_ARCHIVE`] unless this scenario
+fits a specific project you're working on.
+
+### Example
+
+#### Downloading one file
+
+    apt-setup: setup
+        $(call DOWNLOAD_FILES,$(BUILD_SOURCE),https://salsa.debian.org/apt-team/apt/-/archive/$(APT_VERSION)/apt-$(APT_VERSION).tar.gz)
+        ...
+
+#### Downloading multiple files
+
+<!-- Maybe rewrite this part later -->
+*This function (due to how functions in Make work) has a small quirk.*
+
+If you'd like to download multiple files, such as a public PGP key to check
+the validity of a tarball with [`PGP_VERIFY`], make sure to use the variable,
+`$(comma)` to separate URLs.
+
+    # Before
+    zstd-setup: setup
+        wget -q -nc -P $(BUILD_SOURCE) https://github.com/facebook/zstd/releases/download/v$(ZSTD_VERSION)/zstd-$(ZSTD_VERSION).tar.gz{,.sig,.sha256}
+
+    # with DOWNLOAD_FILES
+    zstd-setup: setup
+        $(call DOWNLOAD_FILES,$(BUILD_SOURCE),https://github.com/facebook/zstd/releases/download/v$(ZSTD_VERSION)/zstd-$(ZSTD_VERSION).tar.gz{$(comma).sig$(comma).sha256})
+
 
 [`SIGN`]: #sign
 [`PACK`]: #pack
@@ -259,3 +328,5 @@ The first arguement can be one out of the following algorithm: `sha1`, `sha256`,
 [`GITHUB_ARCHIVE`]: #github_archive
 [`GIT_CLONE`]: #git_clone
 [`CHECKSUM_VERIFY`]: #checksum_verify
+[`DOWNLOAD_FILE`]: #download_file
+[`DOWNLOAD_FILES`]: #download_files
